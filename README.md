@@ -1,98 +1,189 @@
-# Partie 2 – Agent IA avec Spring AI et intégration MCP
+# Partie 1 : 🏦 Architecture Microservices – Customer & E-Bank
 
-## 📌 Présentation du projet
+Application basée sur une **architecture microservices** avec Spring Boot et Spring Cloud. Elle gère des clients (`Customer-Service`) et leurs comptes bancaires (`EBank-Service`), avec communication inter-services, tolérance aux pannes, passerelle d'accès et découverte de services.
 
-Cette deuxième partie du projet consiste à développer un **Agent d'Intelligence Artificielle basé sur Spring AI** et à l'intégrer à l'architecture microservices existante à travers le **Model Context Protocol (MCP)**.
+---
 
-L'objectif principal est de mettre en place un chatbot intelligent capable de communiquer avec les différents microservices, d'exécuter leurs fonctionnalités et de fournir des réponses pertinentes aux utilisateurs.
+## 📋 Table des matières
 
-Le chatbot sera accessible à travers plusieurs interfaces de communication : une API REST, Telegram et Discord.
+- [Objectifs](#-objectifs)
+- [Architecture](#-architecture)
+- [Technologies](#-technologies)
+- [Structure du projet](#-structure-du-projet)
+- [Les services](#-les-services)
+- [Communication avec OpenFeign](#-communication-avec-openfeign)
+- [Fault Tolerance avec Resilience4J](#-fault-tolerance-avec-resilience4j)
+- [Lancer le projet](#-lancer-le-projet)
+- [Tests avec Swagger-UI](#-tests-avec-swagger-ui)
 
-## 🎯 Objectifs du projet
+---
 
-- Développer un Agent IA basé sur Spring AI.
-- Exposer les fonctionnalités des microservices à travers MCP (Model Context Protocol).
-- Tester les microservices à l'aide d'un client MCP.
-- Connecter le chatbot aux microservices en utilisant MCP.
-- Tester le chatbot à l'aide d'un client REST.
-- Intégrer et tester le chatbot avec Telegram.
-- Intégrer et tester le chatbot avec Discord.
+## 🎯 Objectifs
 
-## 🏗️ Architecture du projet
+- [x] Développer le service **Customer-Service**
+- [x] Développer le service **EBank-Service**
+- [x] Établir la communication entre les deux services avec **OpenFeign**
+- [x] Mettre en place la **tolérance aux pannes** avec le Circuit Breaker **Resilience4J**
+- [x] Développer la **Gateway** (Spring Cloud Gateway)
+- [x] Développer le **Discovery Service** (Eureka Server)
+- [x] Tester les services backend avec un client REST : **Swagger-UI**
 
-L'architecture repose sur un Agent IA qui communique avec les microservices existants à travers le protocole MCP.
+---
 
-<img width="512" height="479" alt="Screenshot 2026-12-03 at 11 38 36" src="https://github.com/user-attachments/assets/0f56420b-73d8-490f-b0af-b7764c0bb7fb" />
-
-
-## 🛠️ Technologies et outils utilisés
-
-| Technologie | Description |
-|---|---|
-| Java | Langage de programmation principal |
-| Spring Boot | Framework de développement backend |
-| Spring AI | Intégration de l'intelligence artificielle |
-| MCP | Protocole de communication entre l'Agent IA et les microservices |
-| MCP Client | Client permettant de communiquer avec les serveurs MCP |
-| REST API | Interface de communication avec les clients externes |
-| Telegram Bot API | Intégration du chatbot avec Telegram |
-| Discord API | Intégration du chatbot avec Discord |
-| Swagger UI | Documentation et test des API REST |
-
-## 🚀 Tests 
-
-### 1. Test du chatbot avec un client REST
-
-#### 1)
-
-<img width="954" height="181" alt="Screenshot 2026-12-03 at 10 07 19" src="https://github.com/user-attachments/assets/0ecce5f6-6bad-4791-ba43-c4dcc475d84d" />
-
-#### 2)
-
-<img width="955" height="945" alt="Screenshot 2026-12-03 at 10 10 08" src="https://github.com/user-attachments/assets/b615017d-ad42-4369-9da0-bff77dfed604" />
+## 🏗 Architecture
 
 
-#### 3)
-
-<img width="955" height="840" alt="Screenshot 2026-12-03 at 10 10 49" src="https://github.com/user-attachments/assets/ce4f861b-7f3f-487d-a5d1-f6d5fe61d346" />
-
-
-#### 4)
-
-<img width="919" height="948" alt="Screenshot 2026-12-03 at 10 14 31" src="https://github.com/user-attachments/assets/d15393ff-ba81-436d-8bd7-d685dee7daf2" />
+| Service            | Rôle                                         | Port   |
+|--------------------|----------------------------------------------|--------|
+| Discovery Service  | Registre des services (Eureka Server)        | `8761` |
+| Gateway            | Point d'entrée unique, routage dynamique     | `9999` |
+| Customer-Service   | Gestion des clients                          | `8086` |
+| EBank-Service      | Gestion des comptes bancaires                | `8087` |
 
 
-#### 5)
 
-<img width="915" height="777" alt="Screenshot 2026-12-03 at 10 36 54" src="https://github.com/user-attachments/assets/d80e3321-dfd8-4ae9-9e21-f646d9efde70" />
+---
 
-#### 6)
+## 🛠 Technologies
 
-<img width="920" height="827" alt="Screenshot 2026-12-03 at 10 42 31" src="https://github.com/user-attachments/assets/3f4bec34-bcaf-48ae-969f-25e6c42adb4a" />
+- **Java 21**
+- **Spring Boot 4.1.2**
+- **Spring Cloud** (Netflix Eureka, Gateway, OpenFeign)
+- **Resilience4J** (Circuit Breaker)
+- **Spring Data JPA** + base de données **H2** 
+- **Lombok**
+- **springdoc-openapi** (Swagger-UI)
+- **Maven**
+
+---
+
+## 📁 Structure du projet
+
+<img width="521" height="454" alt="Screenshot 2026-11-21 at 13 36 55" src="https://github.com/user-attachments/assets/5907cc72-1d0b-4aca-9e1d-c7a1f21f6c90" />
+
+---
+
+## 🧩 Les services
+
+### 1. Discovery Service
+
+Serveur Eureka permettant l'enregistrement et la découverte dynamique des microservices.
+
+---
+
+### 2. Customer-Service
+
+Gère le cycle de vie des clients (CRUD).
+
+---
+
+### 3. EBank-Service
+
+Gère les comptes bancaires et les associe à un client (récupéré depuis `Customer-Service`).
+
+---
+
+### 4. Gateway
+
+Point d'entrée unique de l'application. Le routage est dynamique grâce à Eureka.
+
+### Exemples d'accès via la gateway :
+
+**Vers E-Bank :**
+
+**Affichage de tous les compte :** 
+
+<img width="527" height="961" alt="Screenshot 2026-11-20 at 22 51 11" src="https://github.com/user-attachments/assets/8e8b9a64-2f57-4053-85b5-5dc73620f82f" />
 
 
-### 2. Intégration et test du chatbot avec Discord
+**Affichage d'un compte par son id :**
 
-#### 1)
-
-<img width="947" height="723" alt="Screenshot 2026-12-03 at 11 00 31" src="https://github.com/user-attachments/assets/9e9965ef-c32c-46f7-bd3f-3e5ce1e83330" />
-
-#### 2)
-
-<img width="581" height="735" alt="Screenshot 2026-12-03 at 11 02 01" src="https://github.com/user-attachments/assets/93965d52-0b6e-481f-a245-f7fcb08c2a67" />
+<img width="721" height="270" alt="Screenshot 2026-11-20 at 22 51 32" src="https://github.com/user-attachments/assets/bd5bbfe6-f302-427c-904a-358451ee8d81" />
 
 
-### 3. Intégration et test du chatbot avec Telegram
-
-#### 1)
-
-<img width="571" height="494" alt="Screenshot 2026-12-03 at 11 12 58" src="https://github.com/user-attachments/assets/74d0e243-f234-4e66-9130-a2d870dd1603" />
-
-#### 2)
-
-<img width="559" height="956" alt="Screenshot 2026-12-03 at 11 13 27" src="https://github.com/user-attachments/assets/3588f39c-2a6c-4133-a7be-2dc86270e1cf" />
+**Vers Customers :**
 
 
-## 📌 Conclusion
+**Affichage de tous les clients :** 
 
-Cette partie permet de mettre en place une architecture intelligente basée sur **Spring AI et MCP**, permettant à un Agent IA d'interagir avec plusieurs microservices et de rendre leurs fonctionnalités accessibles à travers différents canaux de communication.
+<img width="503" height="361" alt="Screenshot 2026-11-20 at 23 00 48" src="https://github.com/user-attachments/assets/5e7aaa0c-eeb9-497e-ad9a-4572632e0b8f" />
+
+---
+
+
+## 🔗 Communication avec OpenFeign
+
+`EBank-Service` appelle `Customer-Service` de manière déclarative grâce à **OpenFeign**.
+
+---
+
+## 🛡 Fault Tolerance avec Resilience4J
+
+Un **Circuit Breaker** protège `EBank-Service` en cas d'indisponibilité de `Customer-Service`. Si le service client est en panne ou trop lent, le circuit s'ouvre et une **méthode de repli (fallback)** est exécutée à la place de l'erreur.
+
+**États du Circuit Breaker :**
+
+| État          | Comportement                                                       |
+|---------------|--------------------------------------------------------------------|
+| `CLOSED`      | Les appels passent normalement                                     |
+| `OPEN`        | Les appels sont bloqués, le fallback est exécuté                   |
+| `HALF_OPEN`   | Quelques appels test pour vérifier si le service est rétabli       |
+
+**Tester la résilience :**
+
+1. Démarrer tous les services.
+2. Appeler `GET /accounts/{id}` → les données du client s'affichent.
+3. **Arrêter `Customer-Service`**.
+4. Rappeler `GET /accounts/{id}` → la réponse de **fallback** est renvoyée.
+
+<img width="753" height="277" alt="Screenshot 2026-11-20 at 22 52 03" src="https://github.com/user-attachments/assets/3d618b09-148e-4d43-a3b0-06927fa56fe0" />
+
+
+---
+
+## 🚀 Lancer le projet
+
+### Ordre de démarrage
+
+#### 2. Discovery Service (en premier)
+
+
+#### 3. Customer-Service
+
+
+#### 4. EBank-Service
+
+
+#### 5. Gateway (en dernier)
+
+```
+Vérifier que tous les services sont enregistrés sur <http://localhost:8761>.
+
+```
+
+<img width="1492" height="959" alt="Screenshot 2026-11-20 at 17 53 25" src="https://github.com/user-attachments/assets/ffbc37c1-930d-45cb-ace1-6dfb295f5a77" />
+
+
+---
+
+## 🧪 Tests avec Swagger-UI
+
+Swagger-UI permet de :
+
+- visualiser tous les endpoints exposés,
+- envoyer des requêtes `GET`, `POST`, `PUT`, `DELETE`,
+- inspecter les réponses et les codes HTTP.
+
+**Test du requête Get de tous les comptes**.
+
+<img width="1462" height="998" alt="Screenshot 2026-11-20 at 22 58 12" src="https://github.com/user-attachments/assets/2c07feb6-ec05-4465-8024-8b40297e8701" />
+
+**Test du requête Post qui permet d'ajouter un compte**.
+
+<img width="1423" height="913" alt="Screenshot 2026-11-20 at 22 59 11" src="https://github.com/user-attachments/assets/ec3b891d-93c2-4651-a8db-c997c0f89f25" />
+
+**Test du requête Get d'un compte par son id**.
+
+<img width="1444" height="850" alt="Screenshot 2026-11-20 at 22 59 29" src="https://github.com/user-attachments/assets/a2599b7c-e1e2-4505-8fb6-f3023132e57f" />
+
+---
