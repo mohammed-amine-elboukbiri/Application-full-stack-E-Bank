@@ -4,6 +4,7 @@ import {HttpClient} from '@angular/common/http';
 import {Observable} from 'rxjs';
 import {AsyncPipe} from '@angular/common';
 import {MarkdownComponent} from 'ngx-markdown';
+import {Loading} from '../services/loading';
 
 @Component({
   imports: [
@@ -19,6 +20,7 @@ export class BotUi {
   query : any;
   http = inject(HttpClient);
   response$! : Observable<any>
+  public loadingService = inject(Loading);
   protected askAgent() {
     this.response$ = this.http
       .get("http://localhost:9999/EBANK-BOT/chat?query="+this.query,
