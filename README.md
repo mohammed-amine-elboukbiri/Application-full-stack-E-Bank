@@ -1,4 +1,4 @@
-# 🏦 E-Bank — Angular Frontend
+# Part 3 : 🏦 Angular Frontend
 
 ![Angular](https://img.shields.io/badge/Angular-22.3-DD0031?logo=angular&logoColor=white)
 ![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
