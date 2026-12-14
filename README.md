@@ -1,4 +1,4 @@
-# Partie 2 – Agent IA avec Spring AI et intégration MCP
+# Partie 2 – 🏦 Agent IA avec Spring AI et intégration MCP
 
 ## 📌 Présentation du projet
 
