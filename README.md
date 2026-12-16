@@ -104,11 +104,22 @@ Le projet est organisé en trois parties complémentaires :
 
 ---
 
-## 🏗️ Architecture globale
+## 🏗️ Structure et architecture du projet
 
-<p align="center">
-  <img width="337" height="477" alt="Screenshot 2026-12-15 at 22 11 48" src="https://github.com/user-attachments/assets/76290d63-bb80-4db2-a224-2ab86d245a00" />
-</p>
+<table>
+  <tr>
+    <th width="50%">📂 Structure globale du projet</th>
+    <th width="50%">🏗️ Architecture Microservices</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="337" height="477" alt="Screenshot 2026-12-15 at 22 11 48" src="https://github.com/user-attachments/assets/76290d63-bb80-4db2-a224-2ab86d245a00" />
+    </td>
+    <td align="center">
+      <img width="1536" height="1024" alt="Architecture Microservices E‑Bank en Français" src="https://github.com/user-attachments/assets/d2a44fd6-02a3-4dbf-a44a-9259edfc6945" />
+    </td>
+  </tr>
+</table>
 
 ### Architecture des services
 
@@ -186,132 +197,38 @@ des services et la tolérance aux pannes.
 
 ---
 
-### Structure du projet
+## 📸 Captures d'écran de partie 1
 
-<p align="center">
-  <img width="521" alt="Structure du projet backend" src="https://github.com/user-attachments/assets/5907cc72-1d0b-4aca-9e1d-c7a1f21f6c90" />
-</p>
+<table>
+  <tr>
+    <th width="50%">Structure du projet</th>
+    <th width="50%">Tests via la Gateway</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="521" alt="Structure du projet backend" src="https://github.com/user-attachments/assets/5907cc72-1d0b-4aca-9e1d-c7a1f21f6c90" />
+    </td>
+    <td align="center">
+      <img width="527" alt="Liste des comptes bancaires" src="https://github.com/user-attachments/assets/8e8b9a64-2f57-4053-85b5-5dc73620f82f" />
+    </td>
+  </tr>
+</table>
 
----
+<table>
+  <tr>
+    <th width="50%">Eureka Dashboard</th>
+    <th width="50%">Swagger UI </th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="1492" height="959" alt="Screenshot 2026-11-20 at 17 53 25" src="https://github.com/user-attachments/assets/ffbc37c1-930d-45cb-ace1-6dfb295f5a77" />
+    </td>
+    <td align="center">
+      <img width="100%" alt="Swagger GET Accounts" src="https://github.com/user-attachments/assets/2c07feb6-ec05-4465-8024-8b40297e8701" />
+    </td>
+  </tr>
+</table>
 
-### Les microservices
-
-#### 1. Discovery Service
-
-Le Discovery Service repose sur Netflix Eureka Server.
-
-Il permet :
-
-- L'enregistrement automatique des microservices.
-- La découverte dynamique des services.
-- La communication entre services sans dépendre d'adresses
-  réseau codées en dur.
-- La visualisation des services enregistrés.
-
-
-#### 2. Customer-Service
-
-Ce microservice est responsable de la gestion du cycle de vie
-des clients.
-
-
-#### 3. EBank-Service
-
-Ce microservice est responsable de la gestion des comptes bancaires.
-
-Chaque compte bancaire est associé à un client dont les
-informations sont récupérées depuis Customer-Service.
-
-
-#### 4. API Gateway
-
-La Gateway constitue le point d'entrée unique de l'application.
-
-Elle permet :
-
-- Le routage des requêtes HTTP.
-- La centralisation des accès aux microservices.
-- La découverte dynamique des services grâce à Eureka.
-- La séparation entre les clients externes et les services métier.
-
----
-
-### Communication avec OpenFeign
-
-`EBank-Service` communique avec `Customer-Service` de manière
-déclarative grâce à **OpenFeign**.
-
-Lorsqu'un utilisateur consulte un compte bancaire, EBank-Service
-peut récupérer les informations du client associé à ce compte.
-
----
-
-### Tolérance aux pannes avec Resilience4J
-
-Un **Circuit Breaker** protège EBank-Service en cas
-d'indisponibilité de Customer-Service.
-
-Lorsqu'un appel échoue, une méthode de repli appelée
-**Fallback** permet de fournir une réponse alternative.
-
-#### États du Circuit Breaker
-
-| État | Comportement |
-|---|---|
-| `CLOSED` | Les appels passent normalement et leurs résultats sont surveillés. |
-| `OPEN` | Les appels sont temporairement bloqués et le fallback peut être exécuté. |
-| `HALF_OPEN` | Un nombre limité d'appels permet de vérifier le rétablissement du service. |
-
-#### Test du mécanisme de résilience
-
-1. Démarrer tous les microservices.
-2. Appeler `GET /accounts/{id}`.
-3. Vérifier que les informations du client sont affichées.
-4. Arrêter Customer-Service.
-5. Appeler à nouveau `GET /accounts/{id}`.
-6. Observer la réponse de fallback.
-
-<img width="753" alt="Test du mécanisme de fallback" src="https://github.com/user-attachments/assets/3d618b09-148e-4d43-a3b0-06927fa56fe0" />
-
----
-
-### Tests via la Gateway
-
-#### EBank-Service — Affichage de tous les comptes bancaires
-
-<img width="527" alt="Liste des comptes bancaires" src="https://github.com/user-attachments/assets/8e8b9a64-2f57-4053-85b5-5dc73620f82f" />
-
-#### EBank-Service — Affichage d'un compte par son identifiant
-
-<img width="721" alt="Consultation d'un compte bancaire" src="https://github.com/user-attachments/assets/bd5bbfe6-f302-427c-904a-358451ee8d81" />
-
-#### Customer-Service — Affichage de tous les clients
-
-<img width="503" alt="Liste des clients" src="https://github.com/user-attachments/assets/5e7aaa0c-eeb9-497e-ad9a-4572632e0b8f" />
-
----
-
-### Tests avec Swagger UI
-
-Swagger UI permet de :
-
-- Visualiser les endpoints REST exposés.
-- Envoyer des requêtes HTTP.
-- Tester les opérations GET, POST, PUT et DELETE.
-- Inspecter les réponses et les codes HTTP.
-- Documenter les API REST.
-
-#### GET — Récupération de tous les comptes bancaires
-
-<img width="100%" alt="Swagger GET Accounts" src="https://github.com/user-attachments/assets/2c07feb6-ec05-4465-8024-8b40297e8701" />
-
-#### POST — Ajout d'un compte bancaire
-
-<img width="100%" alt="Swagger POST Account" src="https://github.com/user-attachments/assets/ec3b891d-93c2-4651-a8db-c997c0f89f25" />
-
-#### GET — Récupération d'un compte par son identifiant
-
-<img width="100%" alt="Swagger GET Account by ID" src="https://github.com/user-attachments/assets/a2599b7c-e1e2-4505-8fb6-f3023132e57f" />
 
 ---
 
@@ -337,110 +254,41 @@ L'assistant est accessible depuis :
 
 ---
 
-### Architecture de l'agent IA
+## 📸 Captures d'écran de partie 2
 
-<p align="center">
-  <img width="512" alt="Architecture Spring AI et MCP" src="https://github.com/user-attachments/assets/0f56420b-73d8-490f-b0af-b7764c0bb7fb" />
-</p>
+<table>
+  <tr>
+    <th width="50%">Architecture de l'agent IA</th>
+    <th width="50%">Tests via la Gateway</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="512" alt="Architecture Spring AI et MCP" src="https://github.com/user-attachments/assets/0f56420b-73d8-490f-b0af-b7764c0bb7fb" />
+    </td>
+    <td align="center">
+      <img width="100%" alt="Test REST 4" src="https://github.com/user-attachments/assets/d15393ff-ba81-436d-8bd7-d685dee7daf2" />
+    </td>
+  </tr>
+</table>
 
----
+<table>
+  <tr>
+    <th width="50%">Intégration Discord</th>
+    <th width="50%">Intégration Telegram </th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="947" alt="Test du chatbot Discord 1" src="https://github.com/user-attachments/assets/9e9965ef-c32c-46f7-bd3f-3e5ce1e83330" />
+    </td>
+    <td align="center">
+      <img width="559" alt="Test du chatbot Telegram 2" src="https://github.com/user-attachments/assets/3588f39c-2a6c-4133-a7be-2dc86270e1cf" />
+    </td>
+  </tr>
+</table>
 
-### Tests avec un client REST
-
-Les captures suivantes présentent les différents scénarios
-de test de l'assistant bancaire intelligent.
-
-<details>
-<summary><b>Test REST 1</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 1" src="https://github.com/user-attachments/assets/0ecce5f6-6bad-4791-ba43-c4dcc475d84d" />
-
-</details>
-
-<details>
-<summary><b>Test REST 2</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 2" src="https://github.com/user-attachments/assets/b615017d-ad42-4369-9da0-bff77dfed604" />
-
-</details>
-
-<details>
-<summary><b>Test REST 3</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 3" src="https://github.com/user-attachments/assets/ce4f861b-7f3f-487d-a5d1-f6d5fe61d346" />
-
-</details>
-
-<details>
-<summary><b>Test REST 4</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 4" src="https://github.com/user-attachments/assets/d15393ff-ba81-436d-8bd7-d685dee7daf2" />
-
-</details>
-
-<details>
-<summary><b>Test REST 5</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 5" src="https://github.com/user-attachments/assets/d80e3321-dfd8-4ae9-9e21-f646d9efde70" />
-
-</details>
-
-<details>
-<summary><b>Test REST 6</b></summary>
-
-<br>
-
-<img width="100%" alt="Test REST 6" src="https://github.com/user-attachments/assets/3f4bec34-bcaf-48ae-969f-25e6c42adb4a" />
-
-</details>
 
 ---
 
-### Intégration Discord
-
-L'intégration avec Discord permet aux utilisateurs d'interagir
-avec l'assistant bancaire intelligent directement depuis
-un bot Discord.
-
-Les messages envoyés au bot sont traités par l'Agent IA,
-qui peut accéder aux fonctionnalités des microservices
-à travers MCP.
-
-#### Test Discord 1
-
-<img width="947" alt="Test du chatbot Discord 1" src="https://github.com/user-attachments/assets/9e9965ef-c32c-46f7-bd3f-3e5ce1e83330" />
-
-#### Test Discord 2
-
-<img width="581" alt="Test du chatbot Discord 2" src="https://github.com/user-attachments/assets/93965d52-0b6e-481f-a245-f7fcb08c2a67" />
-
----
-
-### Intégration Telegram
-
-L'intégration avec Telegram permet d'envoyer des questions
-à l'assistant bancaire intelligent et de recevoir les réponses
-directement depuis l'application de messagerie.
-
-#### Test Telegram 1
-
-<img width="571" alt="Test du chatbot Telegram 1" src="https://github.com/user-attachments/assets/74d0e243-f234-4e66-9130-a2d870dd1603" />
-
-#### Test Telegram 2
-
-<img width="559" alt="Test du chatbot Telegram 2" src="https://github.com/user-attachments/assets/3588f39c-2a6c-4133-a7be-2dc86270e1cf" />
-
----
 
 # 💻 Partie 3 — Frontend Angular
 
@@ -534,71 +382,39 @@ Les structures de contrôle Angular `@if` et `@for`
 permettent également de simplifier l'affichage dynamique
 des données dans les templates.
 
-#### 2. Gestion centralisée du chargement
-
-Un intercepteur HTTP permet de gérer automatiquement
-l'état de chargement des requêtes.
-
-Le Loading Service utilise les Angular Signals afin
-de partager cet état avec les différents composants
-de l'application.
-
-Ce mécanisme permet d'afficher automatiquement un spinner
-pendant les requêtes et de réinitialiser l'état de chargement
-lorsqu'elles se terminent, même en cas d'erreur.
-
-#### 3. Streaming des réponses de l'assistant IA
-
-L'assistant bancaire utilise le streaming HTTP afin
-d'afficher progressivement les réponses générées par
-le microservice E-Bank Bot.
-
-Contrairement à une requête HTTP classique, l'utilisateur
-n'a pas besoin d'attendre la génération complète de
-la réponse avant de commencer à la lire.
-
-Les réponses sont ensuite affichées avec `ngx-markdown`,
-permettant un rendu structuré des titres, des listes,
-des tableaux et des blocs de code.
 
 ---
 
-### Tests de consultation des comptes
+## 📸 Captures d'écran de partie 3
 
-#### Cas normal — Affichage des comptes bancaires
+<table>
+  <tr>
+    <th width="50%">Structure du partie 3</th>
+    <th width="50%">Tests chatbot</th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="376" height="819" alt="Screenshot 2026-12-14 at 11 40 21" src="https://github.com/user-attachments/assets/0e7bc510-7e7c-44fe-9554-1f8f66e548fd" />
+    </td>
+    <td align="center">
+      <img width="1275" height="536" alt="Screenshot 2026-12-13 at 18 10 27" src="https://github.com/user-attachments/assets/c29bd316-1c9b-49b6-8c21-61ee0951b792" />
+    </td>
+  </tr>
+</table>
 
-Lorsque les microservices sont disponibles, les comptes
-bancaires sont récupérés et affichés dynamiquement dans
-l'interface Angular.
-
-<img width="100%" alt="Interface Angular - Liste des comptes bancaires" src="https://github.com/user-attachments/assets/41362d3e-b7aa-4982-aecb-938a733278f4" />
-
-#### Cas d'erreur — Gestion des erreurs HTTP
-
-En cas d'indisponibilité d'un service ou d'erreur HTTP,
-l'application affiche un message d'erreur adapté.
-
-<img width="100%" alt="Interface Angular - Gestion des erreurs HTTP" src="https://github.com/user-attachments/assets/80c3581d-751a-4e57-8343-0329bad8b5bd" />
-
----
-
-### Tests du chatbot Angular
-
-Les captures suivantes présentent les différents tests
-de l'assistant bancaire intelligent intégré à l'interface
-Angular.
-
-#### Test 1
-
-<img width="100%" alt="Test chatbot Angular 1" src="https://github.com/user-attachments/assets/c7e0e628-5cc0-4559-add1-b3f085474b1f" />
-
-#### Test 2
-
-<img width="100%" alt="Test chatbot Angular 2" src="https://github.com/user-attachments/assets/7f6464f3-17c6-442a-94f2-cac10f57bef0" />
-
-#### Test 3
-
-<img width="100%" alt="Test chatbot Angular 3" src="https://github.com/user-attachments/assets/c29bd316-1c9b-49b6-8c21-61ee0951b792" />
+<table>
+  <tr>
+    <th width="50%">Tests via la Gateway cas normal</th>
+    <th width="50%">Tests via la Gateway cas Erreur </th>
+  </tr>
+  <tr>
+    <td align="center">
+      <img width="1509" height="857" alt="Screenshot 2026-12-13 at 18 08 18" src="https://github.com/user-attachments/assets/41362d3e-b7aa-4982-aecb-938a733278f4" />
+    </td>
+    <td align="center">
+      <img width="1234" height="192" alt="Screenshot 2026-12-13 at 15 58 21" src="https://github.com/user-attachments/assets/80c3581d-751a-4e57-8343-0329bad8b5bd" />
+  </tr>
+</table>
 
 ---
 
